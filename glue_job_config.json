@@ -1,0 +1,28 @@
+{
+  "JobName": "market-info-bronze-to-silver-etl",
+  "Role": "arn:aws:iam::YOUR_ACCOUNT_ID:role/GlueServiceRole",
+  "Command": {
+    "Name": "glueetl",
+    "ScriptLocation": "s3://your-glue-scripts-bucket/glue_etl_bronze_to_silver.py",
+    "PythonVersion": "3"
+  },
+  "DefaultArguments": {
+    "--job-language": "python",
+    "--job-bookmark-option": "job-bookmark-enable",
+    "--enable-metrics": "true",
+    "--enable-spark-ui": "true",
+    "--spark-event-logs-path": "s3://your-glue-logs-bucket/spark-logs/",
+    "--enable-continuous-cloudwatch-log": "true",
+    "--S3_BRONZE_PATH": "s3://market-info-datalake/bronze/",
+    "--S3_SILVER_PATH": "s3://market-info-datawarehouse/",
+    "--TempDir": "s3://your-glue-temp-bucket/temp/",
+    "--enable-glue-datacatalog": "true"
+  },
+  "MaxRetries": 2,
+  "Timeout": 2880,
+  "GlueVersion": "4.0",
+  "NumberOfWorkers": 10,
+  "WorkerType": "G.1X",
+  "MaxCapacity": null
+}
+
